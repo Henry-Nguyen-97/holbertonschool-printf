@@ -22,6 +22,10 @@ int print_str(const char *s)
 	int i;
 
 	i = 0;
+	if (s == NULL)
+	{
+		s = "(null)";
+	}
 	while (s[i] != '\0')
 	{
 		print_char(s[i]);
