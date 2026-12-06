@@ -34,21 +34,28 @@ int print_str(const char *s)
 	return (i);
 }
 
+/**
+* print_int - Print interger
+* @n: input interger
+*
+* Return: Number of bytes written
+*/
 int print_int(int n)
 {
-    int count;
-    int number = 0;
+	int count;
 
-    if (n < 0)
-    {
-        number = -n
-        count += print_char('-');
-    }
+	if (n < 0)
+	{
+		count += print_char('-');
+		n = -n;
+	}
 
-    if (n / 10 == 0)
-    {
-        count += print_int(number / 10);
-    }
+	if (n / 10 != 0)
+	{
+		count += print_int(n / 10);
+	}
+	print_char((n % 10) + '0');
+	return (count);
 }
 
 /**
@@ -95,6 +102,11 @@ int _printf(const char *format, ...)
 			{
 				va_end(args);
 				return (-1);
+			}
+			else if ((format[i + 1] == 'd' || (format[i + 1] == 'i'))
+			{
+				i++;
+				count += print_int(va_arg(args, int));
 			}
 			else
 			{
