@@ -59,12 +59,40 @@ int print_int(int n)
 }
 
 /**
-* _printf - print format
-* @format: the input with format specifier
-* @...: Input arguments
-*
-* Return: Number of bytes written
-*/
+ * format_check - prints one conversion based on its specifier
+ * @spec: the character following the '%'
+ * @args: pointer to the variadic argument list
+ *
+ * Return: number of characters printed
+ */
+int format_check(char spec, va_list *args)
+{
+	if (spec == 'c')
+	{
+		return (print_char(va_arg(*args, int)));
+	}
+	else if (spec == 's')
+	{
+		return (print_str(va_arg(*args, const char *)));
+	}
+	else if (spec == 'd' || spec == 'i')
+	{
+		return (print_int(va_arg(*args, int)));
+	}
+	else if (spec == '%')
+	{
+		return (print_char('%'));
+	}
+	return (print_char('%') + print_char(spec));
+}
+
+/**
+ * _printf - print format
+ * @format: the input with format specifier
+ * @...: Input arguments
+ *
+ * Return: Number of bytes written
+ */
 int _printf(const char *format, ...)
 {
 	int i, count;
@@ -83,35 +111,13 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (format[i + 1] == 'c')
-			{
-				i++;
-				count += print_char(va_arg(args, int));
-			}
-			else if (format[i + 1] == 's')
-			{
-				i++;
-				count += print_str(va_arg(args, const char *));
-			}
-			else if (format[i + 1] == '%')
-			{
-				i++;
-				count += write(1, &format[i], 1);
-			}
-			else if (format[i + 1] == '\0')
+			if (format[i + 1] == '\0')
 			{
 				va_end(args);
 				return (-1);
 			}
-			else if ((format[i + 1] == 'd' || (format[i + 1] == 'i'))
-			{
-				i++;
-				count += print_int(va_arg(args, int));
-			}
-			else
-			{
-				count += print_char(format[i]);
-			}
+			i++;
+			count += format_check(format[i], &args);
 		}
 		else
 		{
