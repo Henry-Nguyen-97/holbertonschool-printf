@@ -1,0 +1,82 @@
+#include "main.h"
+
+/**
+* print_char - print 1 character
+* @c: the input character
+*
+* Return: Number of bytes written
+*/
+int print_char(const char c)
+{
+	return(write(1, &c, 1));
+}
+
+/**
+* print_str - print a string
+* @s: the input string
+*
+* Return: Number of bytes written
+*/
+int print_str(const char *s)
+{
+	int i;
+
+	i = 0;
+	while (s[i] != '\0')
+	{
+		print_char(s[i]);
+		i++;
+	}
+	return (i);
+}
+
+/**
+* _printf - print format
+* @format: the input with format specifier
+* @...: Input arguments
+*
+* Return: Number of bytes written
+*/
+int _printf(const char *format, ...)
+{
+	int i, count;
+	va_list args;
+
+	i = 0;
+	count = 0;
+	if (format == NULL)
+	{
+		return (-1);
+	}
+
+	va_start(args, format);
+
+	while (format[i] != '\0')
+	{
+		if (format[i] == '%')
+		{
+			if (format[i + 1] == 'c')
+			{
+				i++;
+				count += print_char(va_arg(args, int));
+			}
+			else if (format[i + 1] == 's')
+			{
+				i++;
+				count += print_str(va_arg(args, char *));
+			}
+			else if (format[i + 1] == '%')
+			{
+				i++;
+				count += write(1, &format[i], 1);
+			}
+		} else
+		{
+			count += write(1, &format[i], 1);
+		}
+		i++;
+	}
+
+	va_end(args);
+	return (count);
+}
