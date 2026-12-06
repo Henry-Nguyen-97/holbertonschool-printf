@@ -43,18 +43,24 @@ int print_str(const char *s)
 int print_int(int n)
 {
 	int count;
+	unsigned int num;
 
+	count = 0;
 	if (n < 0)
 	{
 		count += print_char('-');
-		n = -n;
+		num = -(unsigned int)n;
+	}
+	else
+	{
+		num = n;
 	}
 
-	if (n / 10 != 0)
+	if (num / 10 != 0)
 	{
-		count += print_int(n / 10);
+		count += print_int(num / 10);
 	}
-	print_char((n % 10) + '0');
+	count += print_char((num % 10) + '0');
 	return (count);
 }
 
