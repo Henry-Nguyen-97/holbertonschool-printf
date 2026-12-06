@@ -34,6 +34,23 @@ int print_str(const char *s)
 	return (i);
 }
 
+int print_int(int n)
+{
+    int count;
+    int number = 0;
+
+    if (n < 0)
+    {
+        number = -n
+        count += print_char('-');
+    }
+
+    if (n / 10 == 0)
+    {
+        count += print_int(number / 10);
+    }
+}
+
 /**
 * _printf - print format
 * @format: the input with format specifier
