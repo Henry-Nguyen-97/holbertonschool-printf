@@ -67,7 +67,7 @@ int _printf(const char *format, ...)
 			else if (format[i + 1] == 's')
 			{
 				i++;
-				count += print_str(va_arg(args, char *));
+				count += print_str(va_arg(args, const char *));
 			}
 			else if (format[i + 1] == '%')
 			{
@@ -79,7 +79,12 @@ int _printf(const char *format, ...)
 				va_end(args);
 				return (-1);
 			}
-		} else
+			else
+			{
+				count += print_char(format[i]);
+			}
+		}
+		else
 		{
 			count += write(1, &format[i], 1);
 		}
