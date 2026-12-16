@@ -1,4 +1,5 @@
 # holbertonschool-printf
+### Collaborative Project to build our own version of the C `printf` function.
 A simple implementation of the C standard library’s printf function, written as a team project.
 
 **Description**
@@ -53,8 +54,6 @@ int main(void)
 **Expected output:**
 `Hello, world! %`
 
-**Authors**
-Henry Nguyen
+**Authors**\
+Henry Nguyen\
 Travis Pirchan
-
-## Collaborative Project to build our own version of the C `printf` function.
