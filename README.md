@@ -1,6 +1,7 @@
 # holbertonschool-printf
 A simple implementation of the C standard library’s printf function, written as a team project.
-Description
+
+**Description**
 
 `_printf` writes formatted output to standard output and returns the number of characters printed, excluding the terminating null byte used by strings.
 
