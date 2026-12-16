@@ -9,11 +9,11 @@ _printf writes formatted output to standard output and returns the number of cha
 
 This project handles the following conversion specifiers:
 ```
--	%c — prints a character
--	%s — prints a string
--	%% — prints a percent sign
--	%d — prints a signed decimal integer
--	%i — prints a signed decimal integer
+	%c — prints a character
+	%s — prints a string
+	%% — prints a percent sign
+	%d — prints a signed decimal integer
+	%i — prints a signed decimal integer
 ```
 Flags, field width, precision, and length modifiers are not supported.
 It does not implement flags, field width, precision, or length modifiers.
