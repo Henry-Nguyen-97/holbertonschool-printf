@@ -1,7 +1,7 @@
 # holbertonschool-printf
 ### Collaborative Project to build our own version of the C `printf` function.
 A simple implementation of the C standard library’s printf function, written as a team project.
-
+___
 **Description**
 
 `_printf` writes formatted output to standard output and returns the number of characters printed, excluding the terminating null byte used by strings.
@@ -18,6 +18,7 @@ This project handles the following conversion specifiers:
 ```
 Flags, field width, precision, and length modifiers are not supported.
 It does not implement flags, field width, precision, or length modifiers.
+___
 
 ### Prototype
 ```
@@ -56,7 +57,9 @@ int main(void)
 ```
 **Expected output:**
 `Hello, world! %`
+___
 
 **Authors**\
 Henry Nguyen\
 Travis Pirchan
+___
