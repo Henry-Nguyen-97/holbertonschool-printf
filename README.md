@@ -5,13 +5,19 @@ A simple implementation of the C standard library’s printf function, written a
 
 `_printf` writes formatted output to standard output and returns the number of characters printed, excluding the terminating null byte used by strings.
 
-This project implements the following conversion specifiers:
+_printf writes formatted output to standard output and returns the number of characters printed.
+
+This project handles the following conversion specifiers:
 ```
-    %c — prints a character
-    %s — prints a string
-    %% — prints a percent sign
+-	%c — prints a character
+-	%s — prints a string
+-	%% — prints a percent sign
+-	%d — prints a signed decimal integer
+-	%i — prints a signed decimal integer
 ```
+Flags, field width, precision, and length modifiers are not supported.
 It does not implement flags, field width, precision, or length modifiers.
+
 ### Prototype
 `int _printf(const char *format, ...);`
 
