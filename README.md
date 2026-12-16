@@ -39,7 +39,7 @@ int _printf(const char *format, ...);
 Compile the project’s source files with:
 `gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c`
 
-Add a test main function when testing locally.
+Add a test main function when testing locally.\
 **Example**
 ```
 #include "main.h"
