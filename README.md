@@ -19,6 +19,10 @@ Flags, field width, precision, and length modifiers are not supported.
 It does not implement flags, field width, precision, or length modifiers.
 
 ### Prototype
+`int print_char(const char c);`
+`int print_str(const char *s);`
+`int print_int(int n);`
+`int format_check(char spec, va_list *args);`
 `int _printf(const char *format, ...);`
 
 **Requirements**
